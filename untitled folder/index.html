@@ -1,0 +1,779 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Disney Timeline</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&display=swap" rel="stylesheet">
+
+  <style>
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      padding: 0;
+      background: #AEC6DE;
+    }
+
+    body {
+      min-height: 100vh;
+    }
+
+    #wdw-timeline,
+    #wdw-timeline * {
+      box-sizing: border-box;
+      font-family: "Bree Serif", serif !important;
+    }
+
+    #wdw-timeline {
+      --text: #23374B;
+      --ink: #23374B;
+      --muted: #23374B;
+      --accent: #D9B66F;
+      --soft-gold: #D9B66F;
+      --warm-cream: #F5EBDD;
+      --dusty-blue: #AEC6DE;
+      --white: #FFFFFF;
+
+      width: 100%;
+      min-height: 100vh;
+      margin: 0;
+      padding: 45px 20px;
+      overflow: hidden;
+      background: #AEC6DE;
+      color: var(--text);
+      font-family: "Bree Serif", serif;
+    }
+
+    /* INTRODUCTION */
+
+    #wdw-timeline .timeline-header {
+      max-width: 1400px;
+      margin: 0 auto 40px;
+      padding: 20px 20px 0;
+      text-align: center;
+    }
+
+    #wdw-timeline .timeline-header h2 {
+      margin: 0 0 18px;
+      color: #23374B;
+      font-size: clamp(38px, 3.5vw, 64px);
+      line-height: 1.15;
+      font-weight: 700;
+    }
+
+    #wdw-timeline .timeline-header p {
+      max-width: 1050px;
+      margin: 0 auto;
+      color: #23374B;
+      font-size: clamp(17px, 1.25vw, 23px);
+      line-height: 1.6;
+      font-weight: 700;
+    }
+
+    /* TIMELINE CONTAINER */
+
+    #wdw-timeline .timeline-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px;
+      border-radius: 28px;
+      background: #DCE6EF;
+    }
+
+    #wdw-timeline .timeline-intro {
+      margin: 0 auto 28px;
+      text-align: center;
+    }
+
+    #wdw-timeline .timeline-intro h3 {
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-size: 28px;
+      font-weight: 400;
+    }
+
+    #wdw-timeline .timeline-intro p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    /* DESKTOP: THREE CARDS */
+
+    #wdw-timeline .timeline-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    #wdw-timeline .milestone-card {
+      min-width: 0;
+      height: 520px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 2px solid var(--soft-gold);
+      border-radius: 23px;
+      background: var(--warm-cream);
+      box-shadow: 0 9px 22px rgba(38, 54, 74, .15);
+      transform: none;
+      transition: box-shadow .25s ease, border-color .25s ease;
+    }
+
+    /* DESKTOP IMAGES */
+
+    #wdw-timeline .milestone-image-wrap {
+      position: relative;
+      flex: 0 0 260px;
+      width: 100%;
+      height: 260px;
+      overflow: hidden;
+      background: var(--dusty-blue);
+    }
+
+    #wdw-timeline .milestone-image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform .4s ease;
+    }
+
+    #wdw-timeline .milestone-card:hover .milestone-image {
+      transform: scale(1.035);
+    }
+
+    #wdw-timeline .photo-attribution {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      max-width: calc(100% - 16px);
+      padding: 4px 7px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, .9);
+      color: var(--ink);
+      font-size: 10px;
+      line-height: 1.35;
+    }
+
+    #wdw-timeline .photo-attribution a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    #wdw-timeline .milestone-content {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 19px 19px 21px;
+      overflow: hidden;
+    }
+
+    #wdw-timeline .milestone-year {
+      display: inline-block;
+      flex: 0 0 auto;
+      margin: 0 0 9px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: var(--soft-gold);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.3;
+    }
+
+    #wdw-timeline .milestone-title {
+      flex: 0 0 auto;
+      margin: 0 0 10px;
+      color: var(--ink);
+      font-size: 23px;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    #wdw-timeline .milestone-description {
+      flex: 1 1 auto;
+      min-height: 0;
+      margin: 0;
+      overflow-y: auto;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      scrollbar-width: thin;
+      scrollbar-color: var(--soft-gold) transparent;
+    }
+
+    /* NAVIGATION */
+
+    #wdw-timeline .timeline-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    #wdw-timeline .nav-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-width: 112px;
+      min-height: 45px;
+      padding: 10px 19px;
+      border: 1px solid rgba(38, 54, 74, .2);
+      border-radius: 999px;
+      background: var(--warm-cream);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 15px;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    #wdw-timeline .nav-button:hover:not(:disabled) {
+      background: var(--white);
+      transform: translateY(-2px);
+    }
+
+    #wdw-timeline .nav-button:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+
+    #wdw-timeline .progress-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+    }
+
+    #wdw-timeline .progress-label {
+      color: var(--ink);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    #wdw-timeline .progress-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    #wdw-timeline .progress-dot {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(38, 54, 74, .3);
+    }
+
+    #wdw-timeline .progress-dot.active {
+      width: 23px;
+      border-radius: 99px;
+      background: var(--ink);
+    }
+
+    #wdw-timeline .timeline-footer {
+      max-width: 1000px;
+      margin: 25px auto 0;
+      padding: 0 18px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.65;
+      text-align: center;
+    }
+
+    #wdw-timeline .timeline-footer a {
+      color: var(--ink);
+      text-underline-offset: 3px;
+    }
+
+    #wdw-timeline button:focus-visible,
+    #wdw-timeline a:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    /* TABLET: TWO CARDS */
+
+    @media (max-width: 900px) and (min-width: 651px) {
+      #wdw-timeline .timeline-header {
+        padding-top: 20px;
+      }
+
+      #wdw-timeline .timeline-header h2 {
+        font-size: 42px;
+      }
+
+      #wdw-timeline .timeline-header p {
+        font-size: 19px;
+      }
+
+      #wdw-timeline .timeline-shell {
+        padding: 23px;
+      }
+
+      #wdw-timeline .timeline-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 1fr;
+        gap: 15px;
+      }
+
+      #wdw-timeline .milestone-card {
+        height: 465px;
+      }
+
+      #wdw-timeline .milestone-image-wrap {
+        flex-basis: 230px;
+        height: 230px;
+      }
+
+      #wdw-timeline .milestone-content {
+        padding: 15px;
+      }
+
+      #wdw-timeline .milestone-title {
+        font-size: 20px;
+      }
+
+      #wdw-timeline .milestone-description {
+        font-size: 13px;
+      }
+    }
+
+    /* MOBILE: ONE CARD */
+
+    @media (max-width: 650px) {
+      #wdw-timeline {
+        padding: 32px 14px;
+      }
+
+      #wdw-timeline .timeline-header {
+        margin-bottom: 28px;
+        padding: 10px 15px 0;
+      }
+
+      #wdw-timeline .timeline-header h2 {
+        font-size: 30px;
+        line-height: 1.15;
+        margin-bottom: 18px;
+      }
+
+      #wdw-timeline .timeline-header p {
+        font-size: 17px;
+        line-height: 1.6;
+      }
+
+      #wdw-timeline .timeline-shell {
+        padding: 17px;
+        border-radius: 23px;
+      }
+
+      #wdw-timeline .timeline-intro {
+        margin-bottom: 20px;
+      }
+
+      #wdw-timeline .timeline-intro h3 {
+        font-size: 24px;
+      }
+
+      #wdw-timeline .timeline-intro p {
+        font-size: 14px;
+      }
+
+      #wdw-timeline .timeline-cards {
+        grid-template-columns: minmax(0, 1fr);
+        grid-auto-rows: 1fr;
+        gap: 17px;
+      }
+
+      #wdw-timeline .milestone-card {
+        height: 565px;
+      }
+
+      #wdw-timeline .milestone-image-wrap {
+        flex-basis: 240px;
+        height: 240px;
+      }
+
+      #wdw-timeline .milestone-content {
+        padding: 17px;
+      }
+
+      #wdw-timeline .milestone-title {
+        font-size: 23px;
+      }
+
+      #wdw-timeline .milestone-description {
+        font-size: 14px;
+      }
+
+      #wdw-timeline .timeline-controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px 10px;
+        margin-top: 22px;
+      }
+
+      #wdw-timeline .nav-button {
+        min-width: 0;
+        width: 100%;
+        padding: 10px;
+        font-size: 14px;
+      }
+
+      #wdw-timeline .progress-area {
+        grid-column: 1 / -1;
+        grid-row: 1;
+      }
+
+      #wdw-timeline .progress-label {
+        font-size: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #wdw-timeline *,
+      #wdw-timeline *::before,
+      #wdw-timeline *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="wdw-timeline">
+
+  <header class="timeline-header">
+    <h2>Walt Disney World Through the Years</h2>
+    <p>
+      From the earliest days of Imagineering to the detailed lands
+      guests explore today, discover the milestones that helped transform
+      Disney parks into the places we know and love today.
+    </p>
+  </header>
+
+  <section class="timeline-shell" aria-label="Interactive Disney history timeline">
+
+    <div class="timeline-intro">
+      <h3>Explore the Milestones</h3>
+      <p>Use the arrows to travel through the years of Walt Disney and Company.</p>
+    </div>
+
+    <div class="timeline-cards" id="timeline-cards" aria-live="polite"></div>
+
+    <div class="timeline-controls">
+      <button class="nav-button" id="timeline-previous" type="button" disabled>
+        <span aria-hidden="true">←</span> Previous
+      </button>
+
+      <div class="progress-area">
+        <span class="progress-label" id="timeline-progress">
+          Showing milestones 1–3 of 16
+        </span>
+        <div class="progress-dots" id="timeline-dots" aria-label="Timeline progress"></div>
+      </div>
+
+      <button class="nav-button" id="timeline-next" type="button">
+        Next <span aria-hidden="true">→</span>
+      </button>
+    </div>
+
+  </section>
+
+  <footer class="timeline-footer">
+    <p>
+      Information summarized from Walt Disney Imagineering, D23 and Disney Parks resources.
+      Images are credited on individual cards. AI tools were used to help develop
+      and troubleshoot the code for this element.
+    </p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  function initializeWdwTimeline() {
+    const root = document.getElementById("wdw-timeline");
+    if (!root) return false;
+    if (root.dataset.initialized === "true") return true;
+
+    const cardsContainer = root.querySelector("#timeline-cards");
+    const progressEl = root.querySelector("#timeline-progress");
+    const dotsContainer = root.querySelector("#timeline-dots");
+    const previousBtn = root.querySelector("#timeline-previous");
+    const nextBtn = root.querySelector("#timeline-next");
+
+    if (!cardsContainer || !progressEl || !dotsContainer ||
+        !previousBtn || !nextBtn) {
+      return false;
+    }
+
+    const milestones = [
+      {
+        year: "1952",
+        title: "The Beginnings of Imagineering",
+        description: "Walt Disney begins assembling a team to plan and build Disneyland. This team became the foundation of Walt Disney Imagineering, created to keep the park's development separate from the movie studio business.",
+        image: "https://static.tildacdn.com/tild3330-3931-4637-b238-323839313438/walt_mickey_statue.jpg",
+        alt: "Statue of Walt Disney and Mickey Mouse",
+        attribution: 'Photo by <a href="https://unsplash.com/@s_midili" target="_blank" rel="noopener noreferrer">Serjan Midili</a> on Unsplash'
+      },
+      {
+        year: "1963",
+        title: "Audio-Animatronics Debut",
+        description: "Disneyland's Enchanted Tiki Room introduces Audio-Animatronics, bringing programmed figures to life through coordinated movement and sound. The show features birds and tikis that sing.",
+        image: "https://static.tildacdn.com/tild6161-3637-4734-b734-326661333763/tiki_bird.jpg",
+        alt: "Animatronic bird from the Enchanted Tiki Room",
+        attribution: 'Photo by <a href="https://unsplash.com/@ayaanahmed2005" target="_blank" rel="noopener noreferrer">ayaan ahmed</a> on Unsplash'
+      },
+      {
+        year: "1965",
+        title: "The Disney World Project is Announced",
+        description: "Walt and Roy Disney announce plans for a new destination near Orlando, Florida. The ambitious project is envisioned on a much larger scale than a single theme park and will eventually become the Walt Disney World Resort.",
+        image: "https://static.tildacdn.com/tild3731-3531-4438-b562-386464303834/walt_disney_sign.jpg",
+        alt: "Walt Disney World sign outside the parks",
+        attribution: 'Photo by <a href="https://unsplash.com/@dominikpearce" target="_blank" rel="noopener noreferrer">Dominik Pearce</a> on Unsplash'
+      },
+      {
+        year: "1967",
+        title: "Pirates of the Caribbean Raises the Bar",
+        description: "Pirates of the Caribbean opens at Disneyland, featuring large-scale Audio-Animatronics figures and lifelike characters. The attraction establishes a new standard for immersive storytelling within Disney attractions.",
+        image: "https://static.tildacdn.com/tild3531-3163-4262-b063-383866363933/pirates_of_the_carri.jpg",
+        alt: "Pirates of the Caribbean attraction",
+        attribution: 'Photo by <a href="https://unsplash.com/@sbeyerjr" target="_blank" rel="noopener noreferrer">Steven Beyer</a> on Unsplash'
+      },
+      {
+        year: "1971",
+        title: "Walt Disney World Opens",
+        description: "Walt Disney World Resort opens on October 1, 1971, with Magic Kingdom, resort hotels and other guest experiences. Its themed lands bring different settings and stories together in one park.",
+        image: "https://static.tildacdn.com/tild3662-3763-4637-b239-656231663933/night_castle.jpg",
+        alt: "Cinderella Castle at night",
+        attribution: 'Photo by <a href="https://unsplash.com/@jayme" target="_blank" rel="noopener noreferrer">Jayme McColgan</a> on Unsplash'
+      },
+      {
+        year: "1975",
+        title: "Space Mountain Launches",
+        description: "Space Mountain opens at Magic Kingdom, combining an indoor roller coaster with darkness, lighting and space-inspired storytelling. The ride takes guests on an adventure through outer space.",
+        image: "https://static.tildacdn.com/tild6235-3734-4234-b562-393561343235/space_mountain.jpg",
+        alt: "Space Mountain at Magic Kingdom",
+        attribution: 'Photo by <a href="https://unsplash.com/@nickfuentes_" target="_blank" rel="noopener noreferrer">Nicholas Fuentes</a> on Unsplash'
+      },
+      {
+        year: "1982",
+        title: "EPCOT Opens",
+        description: "EPCOT opens on October 1, 1982, exploring innovation, technology and cultures from around the world. Its Future World and World Showcase areas introduce a different approach to storytelling through themed environments and real-world ideas.",
+        image: "https://static.tildacdn.com/tild6231-3632-4464-b662-373533396564/epcot.jpg",
+        alt: "EPCOT at Walt Disney World",
+        attribution: 'Photo by <a href="https://unsplash.com/@alyssaeakin" target="_blank" rel="noopener noreferrer">Alyssa Eakin</a> on Unsplash'
+      },
+      {
+        year: "1989",
+        title: "Disney-MGM Studios Opens",
+        description: "Disney-MGM Studios opens on May 1, 1989, bringing guests closer to movies and television through attractions and experiences inspired by the entertainment industry. The park later becomes Disney's Hollywood Studios.",
+        image: "https://static.tildacdn.com/tild3465-6361-4061-a132-313164366431/hollywood_studios.jpg",
+        alt: "Disney-MGM Studios boulevard",
+        attribution: 'Photo by <a href="https://unsplash.com/@nickfuentes_" target="_blank" rel="noopener noreferrer">Nicholas Fuentes</a> on Unsplash'
+      },
+      {
+        year: "1994",
+        title: "The Tower of Terror Opens",
+        description: "The Twilight Zone Tower of Terror opens at Disney-MGM Studios. Its eerie hotel setting, atmospheric details, suspenseful storytelling and innovative ride system turn a fictional backstory into a fully immersive experience.",
+        image: "https://static.tildacdn.com/tild6633-6262-4533-b733-356432326639/tower_of_terror.jpg",
+        alt: "The Twilight Zone Tower of Terror",
+        attribution: 'Photo by <a href="https://unsplash.com/@parktroopers" target="_blank" rel="noopener noreferrer">Park Troopers</a> on Unsplash'
+      },
+      {
+        year: "1998",
+        title: "Animal Kingdom Opens",
+        description: "Disney's Animal Kingdom opens on April 22, 1998, bringing live animals, natural environments, conservation themes and immersive storytelling together in one destination.",
+        image: "https://static.tildacdn.com/tild3464-3437-4130-b836-646265626630/animal_kingdom.jpg",
+        alt: "The Tree of Life at Disney's Animal Kingdom",
+        attribution: 'Photo by <a href="https://unsplash.com/@sushioutlaw" target="_blank" rel="noopener noreferrer">Brian McGowan</a> on Unsplash'
+      },
+      {
+        year: "1999",
+        title: "Test Track Pushes Ride Technology Forward",
+        description: "Test Track opens at EPCOT, using an innovative ride system that reaches speeds up to 65 mph. The attraction turns an automotive testing experience into an adventure built around motion, engineering and technology.",
+        image: "https://static.tildacdn.com/tild3962-3233-4233-a538-633135653161/test_track.jpg",
+        alt: "Test Track at EPCOT",
+        attribution: 'Photo by <a href="https://www.pexels.com/photo/exciting-theme-park-car-ride-at-sunset-34730013/" target="_blank" rel="noopener noreferrer">Steve DiMatteo</a> on Pexels'
+      },
+      {
+        year: "2003",
+        title: "Lucky Paves the Way for Free-Roaming Characters",
+        description: "Imagineers introduce Lucky, an autonomous dinosaur capable of walking and interacting with guests. His development marks an important step toward more advanced free-roaming characters that can move beyond fixed positions.",
+        image: "https://static.tildacdn.com/tild3961-6330-4863-a665-303137623732/storm_trooper.jpg",
+        alt: "A character interacting with a guest at a Disney park",
+        attribution: 'Photo by <a href="https://unsplash.com/@codypboard" target="_blank" rel="noopener noreferrer">Cody Board</a> on Unsplash'
+      },
+      {
+        year: "2012",
+        title: "Digital Technology Shapes Immersive Experiences",
+        description: "Imagineers began using digital design tools to preview themed environments and identify potential designs before construction. The technology helped designers refine details like audio cues, timing and special effects to create a more seamless, immersive experience.",
+        image: "https://static.tildacdn.com/tild3964-3035-4363-a265-396266623166/animation.jpg",
+        alt: "Animation studio at Hollywood Studios",
+        attribution: 'Photo by <a href="https://unsplash.com/@jayme" target="_blank" rel="noopener noreferrer">Jayme McColgan</a> on Unsplash'
+      },
+      {
+        year: "2017",
+        title: "Pandora Opens at Animal Kingdom",
+        description: "Pandora – The World of Avatar opens at Disney's Animal Kingdom. Floating rocks, plant life, winding paths and advanced Audio-Animatronics create the feeling of exploring another planet.",
+        image: "https://static.tildacdn.com/tild6532-6664-4230-b565-363463653038/pandora.jpg",
+        alt: "Pandora – The World of Avatar",
+        attribution: 'Photo by <a href="https://unsplash.com/@mattgyver" target="_blank" rel="noopener noreferrer">Matt Benson</a> on Unsplash'
+      },
+      {
+        year: "2018",
+        title: "Toy Story Land Opens",
+        description: "Toy Story Land opens at Disney's Hollywood Studios, making guests feel as though they have shrunk to the size of a toy in Andy's backyard. Oversized toys, building blocks and playful environmental details bring the film's world to life.",
+        image: "https://static.tildacdn.com/tild3662-6662-4636-b438-363637616138/toy-story-land.jpg",
+        alt: "Toy Story Land at Disney's Hollywood Studios",
+        attribution: 'Photo by <a href="https://unsplash.com/@bradpouncey" target="_blank" rel="noopener noreferrer">Brad Pouncey</a> on Unsplash'
+      },
+      {
+        year: "2019",
+        title: "Star Wars: Galaxy's Edge Opens",
+        description: "Star Wars: Galaxy's Edge opens at Disney's Hollywood Studios, inviting guests to explore Black Spire Outpost on the Planet Batuu. Architecture, weathered materials, signs, sounds and interactive experiences make the fictional galaxy feel real.",
+        image: "https://static.tildacdn.com/tild6638-6534-4763-b339-353734643466/star-wars-land.jpg",
+        alt: "Star Wars: Galaxy's Edge at Disney's Hollywood Studios",
+        attribution: 'Photo by <a href="https://unsplash.com/@henrykobutra" target="_blank" rel="noopener noreferrer">Henry Kobutra</a> on Unsplash'
+      }
+    ];
+
+    let currentIndex = 0;
+
+    function getVisibleCards() {
+      const width = window.innerWidth;
+
+      if (width <= 650) return 1;
+      if (width <= 900) return 2;
+      return 3;
+    }
+
+    function createCard(item) {
+      const card = document.createElement("article");
+      card.className = "milestone-card";
+
+      card.innerHTML = `
+        <div class="milestone-image-wrap">
+          <img
+            class="milestone-image"
+            src="${item.image}"
+            alt="${item.alt}"
+            loading="lazy"
+          >
+          <div class="photo-attribution">${item.attribution}</div>
+        </div>
+
+        <div class="milestone-content">
+          <p class="milestone-year">${item.year}</p>
+          <h3 class="milestone-title">${item.title}</h3>
+          <p class="milestone-description">${item.description}</p>
+        </div>
+      `;
+
+      return card;
+    }
+
+    function renderPage(index) {
+      const visibleCards = getVisibleCards();
+      const maxStartIndex = milestones.length - visibleCards;
+
+      currentIndex = Math.max(0, Math.min(index, maxStartIndex));
+
+      const start = currentIndex;
+      const end = Math.min(start + visibleCards, milestones.length);
+      const visibleMilestones = milestones.slice(start, end);
+
+      cardsContainer.innerHTML = "";
+
+      visibleMilestones.forEach(function (item) {
+        cardsContainer.appendChild(createCard(item));
+      });
+
+      progressEl.textContent =
+        "Showing milestones " + (start + 1) + "–" + end +
+        " of " + milestones.length;
+
+      previousBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === maxStartIndex;
+
+      dotsContainer.innerHTML = "";
+
+      for (let i = 0; i <= maxStartIndex; i++) {
+        const dot = document.createElement("span");
+        dot.className = "progress-dot" +
+          (i === currentIndex ? " active" : "");
+        dot.setAttribute("aria-hidden", "true");
+        dotsContainer.appendChild(dot);
+      }
+    }
+
+    previousBtn.addEventListener("click", function () {
+      renderPage(currentIndex - 1);
+    });
+
+    nextBtn.addEventListener("click", function () {
+      renderPage(currentIndex + 1);
+    });
+
+    root.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowLeft") {
+        renderPage(currentIndex - 1);
+      } else if (event.key === "ArrowRight") {
+        renderPage(currentIndex + 1);
+      }
+    });
+
+    let resizeTimeout;
+
+    window.addEventListener("resize", function () {
+      window.clearTimeout(resizeTimeout);
+      resizeTimeout = window.setTimeout(function () {
+        renderPage(currentIndex);
+      }, 100);
+    });
+
+    root.dataset.initialized = "true";
+    renderPage(0);
+    return true;
+  }
+
+  function startTimelineInitialization() {
+    if (initializeWdwTimeline()) return;
+
+    let attempts = 0;
+    const retry = window.setInterval(function () {
+      attempts++;
+      if (initializeWdwTimeline() || attempts >= 100) {
+        window.clearInterval(retry);
+      }
+    }, 100);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", startTimelineInitialization);
+  } else {
+    startTimelineInitialization();
+  }
+})();
+</script>
+
+</body>
+</html>
